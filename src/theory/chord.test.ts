@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { parseChord, spellDegree } from "./chord.ts";
+import { parseChord, parseProgression, spellDegree } from "./chord.ts";
 
 describe("parseChord", () => {
   it.each([
@@ -37,5 +37,17 @@ describe("spellDegree", () => {
     expect(spellDegree(chord("F7"), "3")).toBe("A");
     expect(spellDegree(chord("F7"), "b7")).toBe("Eb");
     expect(spellDegree(chord("Bbmaj7"), "3")).toBe("D");
+  });
+});
+
+describe("parseProgression", () => {
+  it("accepts spaces, commas and bar lines", () => {
+    const { chords, invalid } = parseProgression("| Cm7 | F7, Bbmaj7 |Ebmaj7|");
+    expect(chords.map((c) => c.symbol)).toEqual(["Cm7", "F7", "Bbmaj7", "Ebmaj7"]);
+    expect(invalid).toEqual([]);
+  });
+
+  it("collects unsupported symbols", () => {
+    expect(parseProgression("Dm7 Gadd9 C69").invalid).toEqual(["Gadd9", "C69"]);
   });
 });

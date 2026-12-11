@@ -74,3 +74,13 @@ describe("judgeAttempt", () => {
     );
   });
 });
+
+describe("judgePitch with several acceptable degrees", () => {
+  it("accepts any of them", () => {
+    const c7 = chord("C7");
+    const nines = ["b9", "9", "#9"] as const;
+    expect(judgePitch(c7, nines, midiToFrequency(61)).hit).toBe(true); // Db
+    expect(judgePitch(c7, nines, midiToFrequency(63)).hit).toBe(true); // D#
+    expect(judgePitch(c7, nines, midiToFrequency(64)).hit).toBe(false); // E = 3
+  });
+});

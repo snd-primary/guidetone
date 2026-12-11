@@ -30,3 +30,15 @@ export const parseChord = (symbol: string): Chord | null => {
 /** Spell the note for a degree of a chord, e.g. (Cdim7, "bb7") -> "Bbb". */
 export const spellDegree = (chord: Chord, degree: Degree): string =>
   Note.transpose(chord.root, DEGREES[degree].interval);
+
+/** Parse a progression written as symbols separated by spaces, commas or bars. */
+export const parseProgression = (text: string): { chords: Chord[]; invalid: string[] } => {
+  const chords: Chord[] = [];
+  const invalid: string[] = [];
+  for (const token of text.split(/[\s,|]+/).filter(Boolean)) {
+    const chord = parseChord(token);
+    if (chord) chords.push(chord);
+    else invalid.push(token);
+  }
+  return { chords, invalid };
+};

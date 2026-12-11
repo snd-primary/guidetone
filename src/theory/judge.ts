@@ -22,9 +22,15 @@ export type PitchOptions = {
   readonly centsTolerance?: number;
 };
 
+/** One degree, or several where any counts (e.g. b9 / 9 / #9). */
+export type Target = Degree | readonly Degree[];
+
+const targetIncludes = (target: Target, degree: Degree | null): boolean =>
+  degree !== null && (typeof target === "string" ? target === degree : target.includes(degree));
+
 export const judgePitch = (
   chord: Chord,
-  target: Degree,
+  target: Target,
   frequency: number,
   { a4 = 440, centsTolerance = 40 }: PitchOptions = {},
 ): PitchJudgement => {
@@ -33,7 +39,7 @@ export const judgePitch = (
   const cents = (exact - midi) * 100;
   const inTune = Math.abs(cents) <= centsTolerance;
   const detected = classifyNote(chord, midi);
-  return { midi, cents, inTune, detected, hit: inTune && detected.degree === target };
+  return { midi, cents, inTune, detected, hit: inTune && targetIncludes(target, detected.degree) };
 };
 
 export type TimingVerdict = "early" | "onTime" | "late";
@@ -68,7 +74,7 @@ export const judgeTiming = (
 
 export type Attempt = {
   readonly chord: Chord;
-  readonly target: Degree;
+  readonly target: Target;
   readonly frequency: number;
   readonly onsetTime: number;
   readonly beatTime: number;
