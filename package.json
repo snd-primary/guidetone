@@ -1,0 +1,33 @@
+{
+  "name": "guidetone",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "tsc -b && vp build",
+    "preview": "vp preview",
+    "test": "vp test",
+    "check": "vp check"
+  },
+  "dependencies": {
+    "@solidjs/web": "^2.0.3",
+    "pitchy": "^4.1.0",
+    "solid-js": "^2.0.3",
+    "tonal": "^6.19.1"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/node": "^26.6.6",
+    "typescript": "~7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "10.28.0",
+      "onFail": "download"
+    }
+  }
+}
